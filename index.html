@@ -139,79 +139,110 @@
       background: linear-gradient(180deg, #1E548C 0%, #3774AE 24%, #619DD0 50%, #9EC7E3 74%, #DAE7EC 89%, #F5E8D5 100%);
     }
     #weather-stage.mode-rainy {
-      background: linear-gradient(180deg, #8DA5AC 0%, #6A878F 18%, #42646C 38%, #244950 58%, #16363E 76%, #091820 100%);
+      background: linear-gradient(180deg, #0B1B24 0%, #142D38 35%, #1B3B46 70%, #0D1F28 100%);
     }
-    #sunny-canvas, #rainy-canvas {
+    #sunny-canvas,
+    #rainy-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      display: block;
       pointer-events: none;
-      transition: opacity 0.8s ease;
+      transition: opacity 0.85s ease;
     }
     #weather-stage.mode-sunny #sunny-canvas { opacity: 1; }
     #weather-stage.mode-sunny #rainy-canvas { opacity: 0; }
     #weather-stage.mode-rainy #sunny-canvas { opacity: 0; }
     #weather-stage.mode-rainy #rainy-canvas { opacity: 1; }
 
-    .weather-vignette {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      transition: opacity 0.8s ease;
-    }
-    #weather-stage.mode-rainy .weather-vignette {
-      background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(6, 18, 24, 0.5) 100%);
-    }
-    #weather-stage.mode-sunny .weather-vignette {
-      background: radial-gradient(circle at 86% 6%, rgba(255, 250, 232, 0.48) 0%, rgba(255, 244, 214, 0.14) 28%, transparent 62%);
-    }
-
     .glass-card-sunny {
-      background: rgba(255, 255, 255, 0.76);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      box-shadow: 0 12px 32px rgba(24, 62, 98, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 32px -10px rgba(22, 60, 67, 0.16);
     }
     .glass-card-rainy {
-      background: rgba(10, 26, 34, 0.56);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(190, 218, 226, 0.22);
-      border-top-color: rgba(226, 242, 248, 0.32);
-      box-shadow: 0 14px 36px rgba(4, 12, 18, 0.45);
+      background: rgba(11, 27, 36, 0.62);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(186, 230, 253, 0.22);
+      box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.45);
     }
 
-    /* ==================== 6. 行銷 4P：滾動動態變色舞台 ==================== */
+    /* ==================== 6. 行銷 4P：大膽主題多層漸層滾動交叉淡入舞台 ==================== */
     #m4p-stage {
       position: relative;
-      background-color: #0F3D3E;
-      transition: background-color 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      background-color: #022c22;
+      isolation: isolate;
+    }
+    .m4p-bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+    }
+    .m4p-bg-layer.active {
+      opacity: 1;
+    }
+    /* 01 Product: 山海秘境・森海翡翠漸層 */
+    .m4p-grad-product {
+      background:
+        radial-gradient(circle at 84% 18%, rgba(34, 211, 238, 0.42) 0%, transparent 46%),
+        radial-gradient(circle at 14% 82%, rgba(16, 185, 129, 0.38) 0%, transparent 50%),
+        linear-gradient(135deg, #022c22 0%, #0d9488 52%, #06b6d4 100%);
+    }
+    /* 02 Price: 吃貨饗宴・熔岩琥珀金橘漸層 */
+    .m4p-grad-price {
+      background:
+        radial-gradient(circle at 82% 22%, rgba(253, 224, 71, 0.38) 0%, transparent 45%),
+        radial-gradient(circle at 16% 78%, rgba(249, 115, 22, 0.45) 0%, transparent 52%),
+        linear-gradient(135deg, #3b1203 0%, #ea580c 52%, #f59e0b 100%);
+    }
+    /* 03 Place: 航空城際・極光鈷藍電紫漸層 */
+    .m4p-grad-place {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(167, 139, 250, 0.42) 0%, transparent 48%),
+        radial-gradient(circle at 15% 80%, rgba(56, 189, 248, 0.38) 0%, transparent 50%),
+        linear-gradient(135deg, #070b24 0%, #1d4ed8 52%, #6d28d9 100%);
+    }
+    /* 04 Promotion: 夜市霓虹・炙熱緋紅洋紅漸層 */
+    .m4p-grad-promotion {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(251, 146, 60, 0.42) 0%, transparent 46%),
+        radial-gradient(circle at 18% 82%, rgba(244, 63, 94, 0.46) 0%, transparent 52%),
+        linear-gradient(135deg, #450417 0%, #e11d48 50%, #db2777 82%, #f97316 100%);
+    }
+
+    @keyframes orbDrift {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(24px, -28px) scale(1.08); }
     }
     .m4p-orb {
       position: fixed;
       border-radius: 9999px;
       filter: blur(110px);
       pointer-events: none;
-      opacity: 0.38;
-      transition: background-color 0.9s ease, transform 1.2s ease;
-      z-index: 0;
+      opacity: 0.45;
+      transition: background 0.95s ease;
+      animation: orbDrift 11s ease-in-out infinite;
+      z-index: 1;
     }
     .m4p-section {
-      min-height: 88vh;
+      min-height: 92vh;
       display: flex;
       align-items: center;
       position: relative;
       z-index: 10;
     }
     .m4p-glass {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(8, 12, 24, 0.52);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
     .m4p-bar-fill {
       width: 0%;
@@ -339,261 +370,221 @@
   <main class="flex-grow">
 
     <!-- ================================================================ -->
-    <!-- PAGE 1: 首頁 (HOME — 虎頭山夜景 HERO + 五感亮點 + 官方 DM + 聯絡)   -->
+    <!-- PAGE 1: 首頁 (HOME — 虎頭山夜景主視覺、實體 DM 與真實聯絡資訊)     -->
     <!-- ================================================================ -->
     <section id="view-home" class="tab-panel active">
-      <!-- Full-Bleed Scenic Hero Banner (Hutoushan Night View: image_91c720.png) -->
-      <div class="relative overflow-hidden min-h-[600px] sm:min-h-[680px] flex flex-col justify-between bg-[#0B1C22] text-white">
-        <!-- Scenic Background Image with Ken Burns Slow Zoom -->
-        <div class="absolute inset-0 overflow-hidden">
-          <img
-            src="image_91c720.png"
-            alt="桃園虎頭山夜景觀景台"
-            onerror="this.onerror=null; this.src='https://placehold.co/1600x900/163C43/F4B942?text=%E6%A1%83%E5%9C%92%E8%99%8E%E9%A0%AD%E5%B1%B1%E5%A4%9C%E6%99%AF%E8%A7%80%E6%99%AF%E5%8F%B0';"
-            class="w-full h-full object-cover object-center hero-ken-burns"
-          />
-          <!-- Balanced Editorial Gradient Scrim: darker on left/top for typography, clearer in lower-middle for sparkling cityscape -->
-          <div class="absolute inset-0 bg-gradient-to-r from-[#09181D]/90 via-[#0C2128]/60 to-[#09181D]/25"></div>
-          <div class="absolute inset-0 bg-gradient-to-b from-[#09181D]/65 via-transparent to-[#09181D]/85"></div>
-        </div>
+      <!-- Hero Banner with Hutoushan Night View (image_91c720.png) -->
+      <div class="relative overflow-hidden bg-tealDark text-white">
+        <img
+          src="image_91c720.png"
+          alt="桃園虎頭山環保公園俯瞰璀璨城市夜景"
+          onerror="this.src='https://placehold.co/1600x900/163C43/FAF8F3?text=桃園虎頭山夜景'"
+          class="hero-ken-burns absolute inset-0 w-full h-full object-cover object-center opacity-75"
+        />
+        <!-- Multi-stop Legibility Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0B1F24]/92 via-[#163C43]/72 to-[#0B1F24]/45"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0B1F24]/85 via-transparent to-black/30"></div>
 
-        <!-- Hero Content -->
-        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-10 w-full">
-          <div class="max-w-3xl space-y-6">
-            <div class="inline-flex items-center gap-2 bg-white/10 border border-amberBrand/40 backdrop-blur-md px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-amberBrand shadow-lg animate-float">
-              <span class="w-2 h-2 rounded-full bg-amberBrand animate-pulse"></span>
-              中原大學 企業概論第七組｜桃園山海城深度策展
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+          <div class="grid lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-6">
+              <span class="inline-flex items-center gap-2 bg-amberBrand/20 border border-amberBrand/50 text-amberBrand text-xs sm:text-sm font-black px-4 py-1.5 rounded-full backdrop-blur-md">
+                ✨ 中原大學企業概論第七組｜山海城五感深度策展
+              </span>
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight drop-shadow-md">
+                把重物交給專車，<br />
+                <span class="text-amberBrand">把雙手留給夜市。</span>
+              </h1>
+              <p class="text-base sm:text-lg text-cream/90 max-w-xl leading-relaxed">
+                不跟公車轉乘硬碰硬，週末自然順起來！從虎頭山森活眺望、竹圍漁港現撈海鮮、桃機 5F 近距離看飛機，到華泰血拚與中壢夜市空手尋味，一天玩遍桃園精華。
+              </p>
+              <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                <button onclick="switchTab('itinerary')" class="btn-shine bg-amberBrand hover:bg-amberDeep text-tealDark font-black text-sm sm:text-base px-6 py-3.5 rounded-2xl shadow-xl transition active:scale-95">
+                  探索晴雨雙軌行程 →
+                </button>
+                <button onclick="switchTab('pricing')" class="bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-md font-black text-sm sm:text-base px-6 py-3.5 rounded-2xl transition active:scale-95">
+                  $899 四人早鳥試算
+                </button>
+              </div>
             </div>
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.16] tracking-tight drop-shadow-md">
-              把煩惱留給日常，<br />
-              <span class="text-amberBrand">把雙手留給桃園山海城。</span>
-            </h1>
-            <p class="text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl drop-shadow">
-              專為大學生與好友打造的一日深度慢旅：一次串聯<strong>虎頭山森林</strong>、<strong>竹圍漁港海景合菜</strong>、<strong>桃機 5F 觀景台看飛機</strong>、<strong>華泰 &amp; IKEA 3 小時美拍血拚</strong>，與<strong>中壢夜市空手吃遍排隊小吃</strong>。全天候晴雨雙備案，週末自然順起來。
-            </p>
-            <div class="flex flex-wrap gap-3 pt-2">
-              <button onclick="switchTab('itinerary')" class="btn-shine bg-amberBrand hover:bg-amberDeep text-tealDark font-black px-6 py-3.5 rounded-xl shadow-lg transition-all active:scale-95 flex items-center gap-2">
-                <span>探索晴雨雙軌行程</span>
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-              </button>
-              <button onclick="switchTab('marketing4p')" class="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/35 text-white font-bold px-5 py-3.5 rounded-xl transition-all active:scale-95">
-                看行銷 4P 策略
-              </button>
-              <button onclick="switchTab('pricing')" class="bg-coral/90 hover:bg-coral text-white font-black px-5 py-3.5 rounded-xl shadow-lg transition-all active:scale-95">
-                立即預約 $899 早鳥
-              </button>
-            </div>
-          </div>
-        </div>
 
-        <!-- Bottom Glassmorphic Quick-Stat Bar with Animated Counters -->
-        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 w-full">
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-4 sm:p-5 shadow-2xl">
-            <div class="text-center md:border-r border-white/15">
-              <p class="text-2xl sm:text-3xl font-black text-amberBrand"><span class="counter" data-target="5">0</span> 大</p>
-              <p class="text-xs text-white/85 font-medium mt-0.5">山海城精選地標</p>
-            </div>
-            <div class="text-center md:border-r border-white/15">
-              <p class="text-2xl sm:text-3xl font-black text-amberBrand">$<span class="counter" data-target="899">0</span></p>
-              <p class="text-xs text-white/85 font-medium mt-0.5">四人同行早鳥價</p>
-            </div>
-            <div class="text-center md:border-r border-white/15">
-              <p class="text-2xl sm:text-3xl font-black text-amberBrand"><span class="counter" data-target="100">0</span>%</p>
-              <p class="text-xs text-white/85 font-medium mt-0.5">晴雨雙軌無痛備案</p>
-            </div>
-            <div class="text-center">
-              <p class="text-2xl sm:text-3xl font-black text-amberBrand"><span class="counter" data-target="106">0</span> 份</p>
-              <p class="text-xs text-white/85 font-medium mt-0.5">真實市調數據打造</p>
+            <!-- Right Floating Highlights Card -->
+            <div class="lg:col-span-5">
+              <div class="animate-float bg-slate-950/55 backdrop-blur-xl border border-white/20 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5">
+                <div class="flex items-center justify-between border-b border-white/15 pb-4">
+                  <div>
+                    <p class="text-xs font-bold text-amberBrand uppercase tracking-wider">TRIAL OPERATION</p>
+                    <h2 class="text-xl font-black text-white mt-0.5">試營運限量 5 梯次開搶</h2>
+                  </div>
+                  <span class="bg-coral text-white text-xs font-black px-3 py-1 rounded-full">20人成團</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3 text-left">
+                  <div class="bg-white/10 rounded-2xl p-3.5">
+                    <p class="text-xs text-cream/75">全包吃貨團</p>
+                    <p class="text-2xl font-black text-white mt-0.5">$999 <span class="text-xs font-normal">/人</span></p>
+                  </div>
+                  <div class="bg-amberBrand/20 border border-amberBrand/50 rounded-2xl p-3.5">
+                    <p class="text-xs text-amberBrand font-bold">四人早鳥優惠</p>
+                    <p class="text-2xl font-black text-amberBrand mt-0.5">$899 <span class="text-xs font-normal">/人</span></p>
+                  </div>
+                </div>
+                <ul class="text-xs sm:text-sm text-cream/90 space-y-2">
+                  <li>✓ 華泰 &amp; IKEA 戰利品放專車，空手逛中壢夜市</li>
+                  <li>✓ 全天候晴雨雙軌備案，下雨照樣玩得盡興</li>
+                  <li>✓ 報名即贈夜市 $50 抵用券或 IKEA 霜淇淋券</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 五感旅遊策展亮點 (4 Animated Feature Cards) -->
+      <!-- 3 Core Data Highlights -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+        <div class="grid sm:grid-cols-3 gap-4 sm:gap-6">
+          <div class="reveal card-lift bg-white rounded-3xl p-6 border border-tealDark/10 shadow-lg text-center">
+            <p class="text-3xl sm:text-4xl font-black text-tealDark"><span class="counter" data-target="106">0</span> 份</p>
+            <p class="text-sm font-bold text-coral mt-1">真實市場問卷實證</p>
+            <p class="text-xs text-slateMuted mt-1">直擊 42% 轉乘與提重物痛點</p>
+          </div>
+          <div class="reveal reveal-delay-1 card-lift bg-white rounded-3xl p-6 border border-tealDark/10 shadow-lg text-center">
+            <p class="text-3xl sm:text-4xl font-black text-tealDark">$<span class="counter" data-target="899">0</span></p>
+            <p class="text-sm font-bold text-coral mt-1">四人同行早鳥每人價</p>
+            <p class="text-xs text-slateMuted mt-1">四人現省 $400，含漁港海鮮合菜</p>
+          </div>
+          <div class="reveal reveal-delay-2 card-lift bg-white rounded-3xl p-6 border border-tealDark/10 shadow-lg text-center">
+            <p class="text-3xl sm:text-4xl font-black text-tealDark"><span class="counter" data-target="5">0</span> 大主題</p>
+            <p class="text-sm font-bold text-coral mt-1">山景・海港・航空・商圈・夜市</p>
+            <p class="text-xs text-slateMuted mt-1">搭配全室內雨備 100% 安心出遊</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Official DM Poster Showcase -->
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-          <span class="text-xs font-black tracking-widest uppercase text-coral">TRAVEL CURATION</span>
-          <h2 class="text-2xl sm:text-4xl font-black text-tealDark mt-1.5">不只是交通，而是五感深度策展</h2>
-          <p class="text-sm sm:text-base text-slateMuted mt-2.5">從山林森呼吸到海港鮮味、美式選物與夜市銅板小吃，把每一分鐘留給最純粹的旅遊體驗。</p>
-        </div>
+        <div class="bg-sand rounded-[2rem] p-6 sm:p-10 lg:p-12 border border-tealDark/10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center reveal">
+          <!-- Left: Real Uploaded DM Image (Click to Open Lightbox) -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div onclick="openDmLightbox()" class="dm-studio-frame group relative cursor-pointer bg-white p-2.5 rounded-3xl max-w-sm w-full transition-transform duration-300 hover:scale-[1.02]">
+              <img
+                id="official-dm-img"
+                src="messageImage_1796059248698.jpg"
+                alt="桃園順起來官方宣傳 DM 海報"
+                onerror="this.src='https://placehold.co/600x850/F3EEE5/163C43?text=桃園順起來官方DM'"
+                class="w-full h-auto rounded-2xl object-contain bg-[#F3EEE5]"
+              />
+              <div class="absolute bottom-5 right-5 bg-tealDark/90 text-amberBrand text-xs font-black px-3.5 py-2 rounded-full shadow-lg backdrop-blur-md group-hover:bg-amberBrand group-hover:text-tealDark transition">
+                🔍 點擊放大檢視 DM
+              </div>
+            </div>
+          </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="reveal reveal-delay-1 card-lift bg-white rounded-3xl p-6 border border-tealDark/10 shadow-sm">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl mb-4">⛰️</div>
-            <h3 class="text-lg font-black text-tealDark">山海城一次滿足</h3>
-            <p class="text-sm text-slateMuted mt-2 leading-relaxed">一日蒐集虎頭山樹屋、竹圍漁港彩虹橋、桃機 5F 觀機秘境與青埔美式街景，順路不繞路。</p>
-          </div>
-          <div class="reveal reveal-delay-2 card-lift bg-white rounded-3xl p-6 border border-tealDark/10 shadow-sm">
-            <div class="w-12 h-12 rounded-2xl bg-amberBrand/25 text-amber-900 flex items-center justify-center text-2xl mb-4">🛍️</div>
-            <h3 class="text-lg font-black text-tealDark">免找車位・空手逛夜市</h3>
-            <p class="text-sm text-slateMuted mt-2 leading-relaxed">華泰與 IKEA 買完大包小包直接寄放車上，晚上進中壢夜市雙手專門拿臭豆腐與飲料！</p>
-          </div>
-          <div class="reveal reveal-delay-3 card-lift bg-white rounded-3xl p-6 border border-tealDark/10 shadow-sm">
-            <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-800 flex items-center justify-center text-2xl mb-4">☔</div>
-            <h3 class="text-lg font-black text-tealDark">晴雨雙軌無痛切換</h3>
-            <p class="text-sm text-slateMuted mt-2 leading-relaxed">下雨免擔心掃興！自動切換祥儀機器人夢工廠、機場玩藝大街與大江購物中心全室內動線。</p>
-          </div>
-          <div class="reveal reveal-delay-4 card-lift bg-white rounded-3xl p-6 border border-tealDark/10 shadow-sm">
-            <div class="w-12 h-12 rounded-2xl bg-coral/15 text-coral flex items-center justify-center text-2xl mb-4">🦐</div>
-            <h3 class="text-lg font-black text-tealDark">在地美食與異業好禮</h3>
-            <p class="text-sm text-slateMuted mt-2 leading-relaxed">吃貨團包辦竹圍二樓景觀海鮮合菜，報名再贈中壢夜市 $50 抵用券或 IKEA 霜淇淋兌換券。</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- 官方實體宣傳 DM 展示區 -->
-      <div class="bg-sand/80 border-y border-tealDark/10 py-16 sm:py-20">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+          <!-- Right: DM Highlights & Quick Navigation -->
+          <div class="lg:col-span-7 space-y-6">
             <div>
-              <span class="text-xs font-black tracking-widest uppercase text-coral">OFFICIAL PROMOTIONAL DM</span>
-              <h2 class="text-2xl sm:text-3xl font-black text-tealDark mt-1">官方實體宣傳海報 DM</h2>
-              <p class="text-sm text-slateMuted mt-1">痛點對比式極簡主視覺，點擊海報可全螢幕放大檢視完整細節。</p>
+              <span class="text-xs font-black tracking-widest uppercase text-coral">OFFICIAL CAMPAIGN POSTER</span>
+              <h2 class="text-3xl sm:text-4xl font-black text-tealDark mt-2">痛點對比式官方宣傳 DM</h2>
+              <p class="text-sm sm:text-base text-slateMuted mt-2.5 leading-relaxed">
+                以簡潔幽默的 3D 奶龍與專車視覺，三秒點出無車族逛街提重物的痛點，整合路線亮點、晴雨雙備案與官方 Instagram 掃碼入口。
+              </p>
             </div>
-            <button onclick="openDmLightbox()" class="self-start sm:self-auto inline-flex items-center gap-2 bg-tealDark hover:bg-tealMid text-amberBrand font-black text-sm px-5 py-2.5 rounded-xl shadow-sm transition active:scale-95">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6"/></svg>
-              <span>全螢幕放大檢視 DM</span>
-            </button>
-          </div>
 
-          <div class="grid lg:grid-cols-12 gap-8 items-center">
-            <!-- Left: Actual DM Poster with Realistic Paper Shadow & Lightbox Trigger -->
-            <div class="lg:col-span-6 reveal">
-              <div onclick="openDmLightbox()" class="relative cursor-zoom-in group bg-white p-3 sm:p-4 rounded-3xl border border-tealDark/10 dm-studio-frame transition-all duration-300 hover:-translate-y-1.5 hover:rotate-[-0.5deg]">
-                <img
-                  id="official-dm-img"
-                  src="messageImage_1796059248698.jpg"
-                  alt="桃園順起來｜桃園一日遊官方宣傳 DM"
-                  onerror="this.onerror=null; this.src='https://placehold.co/800x1150/F3EEE5/163C43?text=%E6%A1%83%E5%9C%92%E9%A0%86%E8%B5%B7%E4%BE%86+%E5%AE%98%E6%96%B9DM';"
-                  class="w-full h-auto max-h-[620px] object-contain rounded-2xl mx-auto bg-[#F3EEE5]"
-                />
-                <div class="absolute bottom-6 right-6 bg-tealDark/90 backdrop-blur-md text-amberBrand text-xs font-black px-3.5 py-2 rounded-full shadow-lg flex items-center gap-1.5 group-hover:scale-105 transition-transform">
-                  <span>🔍 點擊放大檢視</span>
-                </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="bg-white rounded-2xl p-4 border border-tealDark/10">
+                <p class="text-xs font-black text-coral">01 痛點主標語</p>
+                <p class="font-bold text-tealDark text-sm mt-1">把重物交給專車，把雙手留給夜市</p>
+              </div>
+              <div class="bg-white rounded-2xl p-4 border border-tealDark/10">
+                <p class="text-xs font-black text-coral">02 晴雨雙軌備案</p>
+                <p class="font-bold text-tealDark text-sm mt-1">全天候室內替代方案消除天氣顧慮</p>
+              </div>
+              <div class="bg-white rounded-2xl p-4 border border-tealDark/10">
+                <p class="text-xs font-black text-coral">03 千元有找雙方案</p>
+                <p class="font-bold text-tealDark text-sm mt-1">吃貨團 $999｜純交通 $699｜早鳥 $899</p>
+              </div>
+              <div class="bg-white rounded-2xl p-4 border border-tealDark/10">
+                <p class="text-xs font-black text-coral">04 社群掃碼導流</p>
+                <p class="font-bold text-tealDark text-sm mt-1">直連官方 IG @taoyuanshunchilai2</p>
               </div>
             </div>
 
-            <!-- Right: Clean Editorial Breakdown of 4 DM Highlights -->
-            <div class="lg:col-span-6 space-y-5 reveal reveal-delay-2">
-              <div class="bg-white rounded-3xl p-6 sm:p-8 border border-tealDark/10 shadow-sm space-y-6">
-                <div>
-                  <span class="inline-block text-xs font-black text-coral bg-coral/10 px-3 py-1 rounded-full">4 大視覺設計亮點</span>
-                  <h3 class="text-2xl sm:text-3xl font-black text-tealDark mt-3 leading-snug">
-                    把重物交給專車，<br />把雙手留給夜市。
-                  </h3>
-                </div>
-
-                <div class="space-y-4">
-                  <div class="flex items-start gap-3.5">
-                    <span class="w-8 h-8 rounded-xl bg-tealDark text-amberBrand font-black text-xs flex items-center justify-center shrink-0">01</span>
-                    <div>
-                      <h4 class="font-black text-tealDark text-sm">痛點主標語直擊</h4>
-                      <p class="text-xs sm:text-sm text-slateMuted mt-0.5">三秒打中無車族轉乘繁瑣與提重物痛點，建立高記憶點。</p>
-                    </div>
-                  </div>
-                  <div class="flex items-start gap-3.5">
-                    <span class="w-8 h-8 rounded-xl bg-tealDark text-amberBrand font-black text-xs flex items-center justify-center shrink-0">02</span>
-                    <div>
-                      <h4 class="font-black text-tealDark text-sm">墨鏡奶龍極簡主視覺</h4>
-                      <p class="text-xs sm:text-sm text-slateMuted mt-0.5">暖米白棚拍質感搭配人氣 IP 形象，在大學生社群中吸睛度滿分。</p>
-                    </div>
-                  </div>
-                  <div class="flex items-start gap-3.5">
-                    <span class="w-8 h-8 rounded-xl bg-tealDark text-amberBrand font-black text-xs flex items-center justify-center shrink-0">03</span>
-                    <div>
-                      <h4 class="font-black text-tealDark text-sm">晴雨五大亮點與透明價格</h4>
-                      <p class="text-xs sm:text-sm text-slateMuted mt-0.5">清楚列出吃貨團 $999、純交通 $699 與四人早鳥 $899/人，消除疑慮。</p>
-                    </div>
-                  </div>
-                  <div class="flex items-start gap-3.5">
-                    <span class="w-8 h-8 rounded-xl bg-tealDark text-amberBrand font-black text-xs flex items-center justify-center shrink-0">04</span>
-                    <div>
-                      <h4 class="font-black text-tealDark text-sm">掃碼 @taoyuanshunchilai2 快速導流</h4>
-                      <p class="text-xs sm:text-sm text-slateMuted mt-0.5">右下角專屬 IG QR Code，線下發放 DM 即刻轉換線上追蹤與報名。</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="grid sm:grid-cols-2 gap-3 pt-2 border-t border-sand">
-                  <button onclick="switchTab('pricing')" class="btn-shine w-full bg-amberBrand hover:bg-amberDeep text-tealDark font-black text-sm py-3.5 px-4 rounded-xl shadow-sm transition active:scale-95">
-                    前往方案與早鳥試算
-                  </button>
-                  <a href="https://www.instagram.com/taoyuanshunchilai2/" target="_blank" rel="noopener noreferrer" class="w-full ig-gradient text-white text-center font-black text-sm py-3.5 px-4 rounded-xl shadow-sm hover:opacity-95 transition active:scale-95">
-                    追蹤 @taoyuanshunchilai2
-                  </a>
-                </div>
-              </div>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button onclick="switchTab('marketing4p')" class="btn-shine bg-tealDark hover:bg-tealMid text-amberBrand font-black text-sm px-6 py-3.5 rounded-xl shadow transition active:scale-95">
+                查看完整行銷 4P 策略 →
+              </button>
+              <button onclick="openDmLightbox()" class="bg-white hover:bg-creamLight text-tealDark border border-tealDark/15 font-black text-sm px-5 py-3.5 rounded-xl transition">
+                全螢幕預覽海報
+              </button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 首頁底部真實聯絡資訊區 (NO fake social posts!) -->
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <!-- Real Contact & Official Social Channels (Bottom of Home) -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
         <div class="bg-white rounded-3xl p-6 sm:p-10 border border-tealDark/10 shadow-sm reveal">
-          <div class="text-center max-w-2xl mx-auto mb-8">
-            <span class="text-xs font-black tracking-widest uppercase text-coral">REAL CONTACT</span>
-            <h2 class="text-2xl sm:text-3xl font-black text-tealDark mt-1">聯絡我們與官方社群</h2>
-            <p class="text-sm text-slateMuted mt-2">歡迎追蹤官方 Instagram、體驗 24H LINE Bot 智慧客服，或直接聯繫第七組團隊成員。</p>
-          </div>
-
-          <div class="grid md:grid-cols-2 gap-5 mb-7">
-            <a href="https://www.instagram.com/taoyuanshunchilai2/" target="_blank" rel="noopener noreferrer" class="card-lift group flex items-center justify-between p-5 rounded-2xl ig-gradient text-white shadow-md">
-              <div class="flex items-center gap-4">
-                <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0">
-                  <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                </div>
-                <div>
-                  <span class="text-xs font-bold text-white/85 block">官方 Instagram</span>
-                  <span class="text-lg font-black">@taoyuanshunchilai2</span>
-                </div>
-              </div>
-              <span class="bg-white/20 px-3 py-1.5 rounded-xl text-xs font-black group-hover:bg-white group-hover:text-[#DD2A7B] transition">前往追蹤 →</span>
-            </a>
-
-            <button onclick="switchTab('linebot')" class="card-lift group text-left flex items-center justify-between p-5 rounded-2xl bg-[#06C755] hover:bg-[#05b34c] text-white shadow-md">
-              <div class="flex items-center gap-4">
-                <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 font-black text-base">LINE</div>
-                <div>
-                  <span class="text-xs font-bold text-white/85 block">LINE Bot 智慧客服專頁</span>
-                  <span class="text-lg font-black">@taoyuan_go 實機體驗</span>
-                </div>
-              </div>
-              <span class="bg-white/20 px-3 py-1.5 rounded-xl text-xs font-black group-hover:bg-white group-hover:text-[#06C755] transition">立即體驗 →</span>
-            </button>
-          </div>
-
-          <div class="bg-cream rounded-2xl p-5 border border-tealDark/10">
-            <p class="text-xs font-black text-tealDark/70 uppercase tracking-wider mb-3 text-center">第七組團隊成員個人 Instagram</p>
-            <div class="flex flex-wrap justify-center gap-3">
-              <a href="https://www.instagram.com/ruu_yu_/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white hover:bg-amberBrand/25 border border-tealDark/15 px-4 py-2.5 rounded-xl text-sm font-bold text-tealDark transition">
-                <span class="text-coral">●</span> 王榮宇 <span class="text-tealMid font-black">@ruu_yu_</span>
-              </a>
-              <a href="https://www.instagram.com/wnx_.03/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white hover:bg-amberBrand/25 border border-tealDark/15 px-4 py-2.5 rounded-xl text-sm font-bold text-tealDark transition">
-                <span class="text-coral">●</span> 張博宇 <span class="text-tealMid font-black">@wnx_.03</span>
-              </a>
-              <a href="https://www.instagram.com/su.1012_/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white hover:bg-amberBrand/25 border border-tealDark/15 px-4 py-2.5 rounded-xl text-sm font-bold text-tealDark transition">
-                <span class="text-coral">●</span> 蘇品任 <span class="text-tealMid font-black">@su.1012_</span>
-              </a>
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-sand">
+            <div>
+              <span class="text-xs font-black tracking-widest uppercase text-coral">CONTACT &amp; OFFICIAL CHANNELS</span>
+              <h3 class="text-2xl sm:text-3xl font-black text-tealDark mt-1">官方社群與聯絡資訊</h3>
+              <p class="text-sm text-slateMuted mt-1">歡迎追蹤官方 Instagram 或使用 LINE 智慧客服查詢最新成團梯次。</p>
             </div>
+            <div class="flex flex-wrap gap-3">
+              <a href="https://www.instagram.com/taoyuanshunchilai2/" target="_blank" rel="noopener noreferrer" class="ig-gradient text-white font-black text-sm px-5 py-3 rounded-xl shadow hover:opacity-95 transition active:scale-95">
+                IG: @taoyuanshunchilai2
+              </a>
+              <button onclick="switchTab('linebot')" class="bg-[#06C755] hover:bg-[#05b34c] text-white font-black text-sm px-5 py-3 rounded-xl shadow transition active:scale-95">
+                LINE Bot: @taoyuan_go
+              </button>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-4 pt-6">
+            <a href="https://www.instagram.com/ruu_yu_/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-cream hover:bg-sand px-4 py-3.5 rounded-2xl border border-tealDark/10 transition">
+              <div>
+                <p class="text-xs font-bold text-coral">CEO 執行長</p>
+                <p class="font-black text-tealDark text-sm">王榮宇</p>
+              </div>
+              <span class="text-xs font-bold text-slateMuted">@ruu_yu_ ↗</span>
+            </a>
+            <a href="https://www.instagram.com/wnx_.03/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-cream hover:bg-sand px-4 py-3.5 rounded-2xl border border-tealDark/10 transition">
+              <div>
+                <p class="text-xs font-bold text-coral">CIO 資訊長</p>
+                <p class="font-black text-tealDark text-sm">張博宇</p>
+              </div>
+              <span class="text-xs font-bold text-slateMuted">@wnx_.03 ↗</span>
+            </a>
+            <a href="https://www.instagram.com/su.1012_/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-cream hover:bg-sand px-4 py-3.5 rounded-2xl border border-tealDark/10 transition">
+              <div>
+                <p class="text-xs font-bold text-coral">CHRO 人事長</p>
+                <p class="font-black text-tealDark text-sm">蘇品任</p>
+              </div>
+              <span class="text-xs font-bold text-slateMuted">@su.1012_ ↗</span>
+            </a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ================================================================ -->
-    <!-- PAGE 2: 深度行程 (ITINERARY — 攝影級動態晴雨天氣引擎)             -->
+    <!-- PAGE 2: 深度行程 (ITINERARY — 攝影級動態晴雨天氣舞台)              -->
     <!-- ================================================================ -->
     <section id="view-itinerary" class="tab-panel">
       <div id="weather-stage" class="mode-sunny">
-        <canvas id="sunny-canvas" aria-hidden="true"></canvas>
-        <canvas id="rainy-canvas" aria-hidden="true"></canvas>
-        <div class="weather-vignette" aria-hidden="true"></div>
+        <!-- Photographic Dynamic Canvas Layers -->
+        <canvas id="sunny-canvas"></canvas>
+        <canvas id="rainy-canvas"></canvas>
 
-        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-          <!-- Weather Mode Switcher Pill -->
-          <div class="flex justify-center mb-8">
-            <div class="inline-flex p-1.5 rounded-full bg-black/25 backdrop-blur-xl border border-white/30 shadow-xl">
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <!-- iOS Weather App Style Header & Mode Switcher -->
+          <div class="text-center text-white space-y-4 mb-10">
+            <span class="inline-block text-xs font-black tracking-widest uppercase bg-white/20 backdrop-blur-md border border-white/25 px-4 py-1 rounded-full">
+              ALL-WEATHER DUAL ITINERARY
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-black drop-shadow">桃園山海城・晴雨雙軌行程</h2>
+
+            <!-- Sunny / Rainy Toggle Switch -->
+            <div class="inline-flex items-center bg-black/25 backdrop-blur-xl p-1.5 rounded-full border border-white/25 shadow-lg">
               <button id="btn-sunny" onclick="setWeather('sunny')" class="px-5 sm:px-7 py-2.5 rounded-full text-sm sm:text-base font-black transition-all bg-white text-tealDark shadow">
                 ☀️ 晴天山海方案
               </button>
@@ -601,102 +592,132 @@
                 🌧️ 雨天室內備案
               </button>
             </div>
+
+            <!-- Live Weather Condition Readout -->
+            <div class="pt-2">
+              <p id="weather-temp" class="text-5xl sm:text-6xl font-black tracking-tight drop-shadow">26°C</p>
+              <p id="weather-subtitle" class="text-sm sm:text-base font-bold text-white/95 mt-1">晴朗微風・能見度極佳</p>
+              <div id="weather-pills" class="flex flex-wrap justify-center gap-2 mt-3"></div>
+            </div>
           </div>
 
-          <!-- iPhone Weather Header -->
-          <div class="text-center text-white mb-10 select-none">
-            <p class="text-xl sm:text-2xl font-medium tracking-wide drop-shadow">桃園市</p>
-            <p id="weather-temp" class="text-7xl sm:text-8xl font-light tracking-tighter leading-none my-2 drop-shadow-md">26°C</p>
-            <p id="weather-subtitle" class="text-base sm:text-lg font-bold text-white/95 drop-shadow">晴朗微風・能見度極佳</p>
-            <div id="weather-pills" class="flex flex-wrap justify-center gap-2 mt-4"></div>
-          </div>
-
-          <!-- Frosted Glass Itinerary Timeline -->
+          <!-- Dynamic Timeline Cards -->
           <div id="weather-timeline" class="space-y-4"></div>
+
+          <!-- Bottom CTA -->
+          <div class="mt-10 text-center">
+            <button onclick="switchTab('pricing')" class="btn-shine bg-amberBrand hover:bg-amberDeep text-tealDark font-black text-sm sm:text-base px-8 py-4 rounded-2xl shadow-xl transition active:scale-95">
+              晴雨同價！前往試算 $899 四人早鳥 →
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ================================================================ -->
-    <!-- PAGE 3: 行銷 4P (SCROLL-DRIVEN DYNAMIC COLOR MORPHING PAGE)       -->
+    <!-- PAGE 3: 行銷 4P (SCROLL-DRIVEN BOLD GRADIENT MORPHING PAGE)       -->
     <!-- ================================================================ -->
     <section id="view-marketing4p" class="tab-panel">
       <div id="m4p-stage" class="text-white">
-        <!-- Ambient Color-Shifting Light Orbs -->
-        <div id="m4p-orb-1" class="m4p-orb w-96 h-96 -top-20 -right-20" style="background-color: #F4B942;"></div>
-        <div id="m4p-orb-2" class="m4p-orb w-[28rem] h-[28rem] -bottom-24 -left-24" style="background-color: #2DD4BF;"></div>
+        <!-- 4 Stacked Full-Viewport Multi-Stop Gradient Backdrops (Smooth Cross-Fade on Scroll) -->
+        <div id="m4p-bg-product" class="m4p-bg-layer m4p-grad-product active" aria-hidden="true"></div>
+        <div id="m4p-bg-price" class="m4p-bg-layer m4p-grad-price" aria-hidden="true"></div>
+        <div id="m4p-bg-place" class="m4p-bg-layer m4p-grad-place" aria-hidden="true"></div>
+        <div id="m4p-bg-promotion" class="m4p-bg-layer m4p-grad-promotion" aria-hidden="true"></div>
 
-        <!-- Sticky Right Progress Pill (Desktop) -->
-        <aside id="m4p-nav-pill" class="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col gap-2 bg-black/30 backdrop-blur-xl border border-white/15 p-2.5 rounded-2xl shadow-2xl">
-          <button onclick="scrollTo4P('p-product')" data-p="p-product" class="m4p-dot px-3 py-2 rounded-xl text-xs font-black text-left transition-all bg-white text-tealDark">01 Product</button>
-          <button onclick="scrollTo4P('p-price')" data-p="p-price" class="m4p-dot px-3 py-2 rounded-xl text-xs font-bold text-left transition-all text-white/75 hover:text-white">02 Price</button>
-          <button onclick="scrollTo4P('p-place')" data-p="p-place" class="m4p-dot px-3 py-2 rounded-xl text-xs font-bold text-left transition-all text-white/75 hover:text-white">03 Place</button>
-          <button onclick="scrollTo4P('p-promotion')" data-p="p-promotion" class="m4p-dot px-3 py-2 rounded-xl text-xs font-bold text-left transition-all text-white/75 hover:text-white">04 Promotion</button>
+        <!-- Ambient Color-Shifting Light Orbs -->
+        <div id="m4p-orb-1" class="m4p-orb w-[26rem] h-[26rem] -top-20 -right-20" style="background: linear-gradient(135deg, #22d3ee, #10b981);"></div>
+        <div id="m4p-orb-2" class="m4p-orb w-[30rem] h-[30rem] -bottom-24 -left-24" style="background: linear-gradient(135deg, #0d9488, #34d399); animation-delay: -5s;"></div>
+
+        <!-- Sticky Top Theme Pill Bar (Mobile & Tablet) -->
+        <div class="xl:hidden sticky top-16 sm:top-20 z-30 pt-3 px-4">
+          <div class="max-w-xl mx-auto flex items-center justify-between gap-1.5 bg-slate-950/65 backdrop-blur-xl border border-white/20 p-1.5 rounded-2xl shadow-2xl">
+            <button onclick="scrollTo4P('p-product')" data-p="p-product" class="m4p-dot flex-1 py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black text-center transition-all text-white shadow-lg" style="background: linear-gradient(135deg, #0d9488, #06b6d4);">01 Product</button>
+            <button onclick="scrollTo4P('p-price')" data-p="p-price" class="m4p-dot flex-1 py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-center transition-all text-white/75 hover:text-white">02 Price</button>
+            <button onclick="scrollTo4P('p-place')" data-p="p-place" class="m4p-dot flex-1 py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-center transition-all text-white/75 hover:text-white">03 Place</button>
+            <button onclick="scrollTo4P('p-promotion')" data-p="p-promotion" class="m4p-dot flex-1 py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-center transition-all text-white/75 hover:text-white">04 Promotion</button>
+          </div>
+        </div>
+
+        <!-- Sticky Right Theme Progress Pill (Desktop) -->
+        <aside id="m4p-nav-pill" class="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col gap-2 bg-slate-950/60 backdrop-blur-xl border border-white/20 p-2.5 rounded-2xl shadow-2xl">
+          <button onclick="scrollTo4P('p-product')" data-p="p-product" class="m4p-dot px-3.5 py-2.5 rounded-xl text-xs font-black text-left transition-all text-white shadow-lg" style="background: linear-gradient(135deg, #0d9488, #06b6d4);">01 Product・森海翡翠</button>
+          <button onclick="scrollTo4P('p-price')" data-p="p-price" class="m4p-dot px-3.5 py-2.5 rounded-xl text-xs font-bold text-left transition-all text-white/75 hover:text-white">02 Price・熔岩金橘</button>
+          <button onclick="scrollTo4P('p-place')" data-p="p-place" class="m4p-dot px-3.5 py-2.5 rounded-xl text-xs font-bold text-left transition-all text-white/75 hover:text-white">03 Place・極光鈷紫</button>
+          <button onclick="scrollTo4P('p-promotion')" data-p="p-promotion" class="m4p-dot px-3.5 py-2.5 rounded-xl text-xs font-bold text-left transition-all text-white/75 hover:text-white">04 Promotion・夜市霓虹</button>
         </aside>
 
         <!-- Helper Scroll Hint Banner -->
-        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-2 text-center">
-          <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-1.5 rounded-full text-xs font-black tracking-wider text-amberBrand">
-            往下滑動滾輪，體驗 4P 主題色彩切換 ↓
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12 pb-2 text-center">
+          <span id="m4p-theme-badge" class="inline-flex items-center gap-2 bg-slate-950/50 backdrop-blur-md border border-white/25 px-4 py-1.5 rounded-full text-xs font-black tracking-wider text-cyan-200 shadow-lg">
+            山海秘境・森海翡翠漸層｜往下滑動體驗 4P 主題漸層切換 ↓
           </span>
         </div>
 
-        <!-- 01 PRODUCT 產品策略 (#0F3D3E) -->
-        <article id="p-product" data-bg="#0F3D3E" data-orb1="#F4B942" data-orb2="#2DD4BF" class="m4p-section px-4 sm:px-6 lg:px-8 py-14">
+        <!-- 01 PRODUCT 產品策略 (山海秘境・森海翡翠漸層) -->
+        <article id="p-product" data-layer="m4p-bg-product" data-orb1="linear-gradient(135deg, #22d3ee, #10b981)" data-orb2="linear-gradient(135deg, #0d9488, #34d399)" data-pill-grad="linear-gradient(135deg, #0d9488, #06b6d4)" data-badge-text="山海秘境・森海翡翠漸層｜01 PRODUCT 產品策略" class="m4p-section px-4 sm:px-6 lg:px-8 py-14">
           <div class="max-w-5xl mx-auto w-full grid lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-5 space-y-4 reveal">
-              <span class="inline-block text-xs font-black tracking-widest uppercase text-amberBrand bg-white/10 px-3.5 py-1 rounded-full">01 / PRODUCT 產品策略</span>
-              <h2 class="text-3xl sm:text-5xl font-black leading-tight">山海城五感<br />深度旅遊策展</h2>
-              <p class="text-sm sm:text-base text-white/85 leading-relaxed">
-                從 106 份市調切入，精準解決高達 <strong>42% 受訪者</strong>最在意的「公車轉乘繁瑣」與「購物後提重物不便續逛」痛點，將交通轉化為無負擔的旅遊體驗。
+              <span class="inline-block text-xs font-black tracking-widest uppercase text-cyan-200 bg-slate-950/50 border border-cyan-300/30 px-3.5 py-1 rounded-full">01 / PRODUCT・山海秘境</span>
+              <h2 class="text-3xl sm:text-5xl font-black leading-tight drop-shadow">山海城五感<br />深度旅遊策展</h2>
+              <p class="text-sm sm:text-base text-white/90 leading-relaxed drop-shadow-sm">
+                從 106 份市調切入，精準解決高達 <strong class="text-cyan-200">42% 受訪者</strong>最在意的「公車轉乘繁瑣」與「購物後提重物不便續逛」痛點，將交通轉化為無負擔的旅遊體驗。
               </p>
               <div class="pt-2">
-                <span class="inline-block text-sm font-black text-amberBrand border-b-2 border-amberBrand pb-1">核心主張：把重物交給專車，雙手留給夜市</span>
+                <span class="inline-block text-sm font-black text-cyan-200 border-b-2 border-cyan-300 pb-1">核心主張：把重物交給專車，雙手留給夜市</span>
               </div>
             </div>
             <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4 reveal reveal-delay-2">
               <div class="m4p-glass rounded-3xl p-6 card-lift">
                 <p class="text-2xl mb-2">🌿</p>
-                <h3 class="font-black text-lg text-amberBrand">五大主題一次集齊</h3>
-                <p class="text-sm text-white/80 mt-1.5 leading-relaxed">串聯虎頭山生態、竹圍漁港海味、航空城觀機、華泰美式氛圍與中壢夜市銅板小吃。</p>
+                <h3 class="font-black text-lg text-cyan-200">五大主題一次集齊</h3>
+                <p class="text-sm text-white/85 mt-1.5 leading-relaxed">串聯虎頭山樹屋生態、竹圍漁港海景合菜、桃機 5F 觀景台、華泰美式氛圍與中壢夜市銅板小吃。</p>
               </div>
               <div class="m4p-glass rounded-3xl p-6 card-lift">
                 <p class="text-2xl mb-2">☔</p>
-                <h3 class="font-black text-lg text-amberBrand">獨創晴雨雙軌備案</h3>
-                <p class="text-sm text-white/80 mt-1.5 leading-relaxed">下雨無痛切換祥儀機器人夢工廠、機場玩藝大街與大江購物中心，確保 100% 出遊品質。</p>
+                <h3 class="font-black text-lg text-emerald-200">獨創晴雨雙軌備案</h3>
+                <p class="text-sm text-white/85 mt-1.5 leading-relaxed">下雨無痛切換祥儀機器人夢工廠、機場玩藝大街與大江購物中心，確保 100% 出遊品質。</p>
               </div>
-              <div class="m4p-glass rounded-3xl p-6 sm:col-span-2 card-lift">
+              <div class="m4p-glass rounded-3xl p-6 sm:col-span-2 card-lift space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h3 class="font-black text-lg text-white">42% 痛點市調直擊</h3>
-                    <p class="text-sm text-white/80 mt-1">華泰 &amp; IKEA 採買戰利品直接放上專車，讓旅客空手輕鬆大啖中壢夜市。</p>
+                    <h3 class="font-black text-lg text-white">106 份市調旅遊吸引力與痛點實證</h3>
+                    <p class="text-sm text-white/85 mt-0.5">華泰 &amp; IKEA 採買戰利品直接放上專車，讓旅客空手輕鬆大啖中壢夜市。</p>
                   </div>
-                  <span class="text-4xl font-black text-amberBrand">42%</span>
+                  <span class="text-4xl font-black text-cyan-200">42%</span>
+                </div>
+                <div class="w-full h-3 bg-white/15 rounded-full overflow-hidden">
+                  <div class="m4p-bar-fill h-full rounded-full" style="--target-width: 42%; background: linear-gradient(90deg, #34d399, #22d3ee);"></div>
                 </div>
               </div>
             </div>
           </div>
         </article>
 
-        <!-- 02 PRICE 價格策略 (#7C4310) -->
-        <article id="p-price" data-bg="#7C4310" data-orb1="#FDE68A" data-orb2="#F97316" class="m4p-section px-4 sm:px-6 lg:px-8 py-14">
+        <!-- 02 PRICE 價格策略 (吃貨饗宴・熔岩琥珀金橘漸層) -->
+        <article id="p-price" data-layer="m4p-bg-price" data-orb1="linear-gradient(135deg, #fde047, #f97316)" data-orb2="linear-gradient(135deg, #ea580c, #fbbf24)" data-pill-grad="linear-gradient(135deg, #ea580c, #f59e0b)" data-badge-text="吃貨饗宴・熔岩琥珀金橘漸層｜02 PRICE 價格策略" class="m4p-section px-4 sm:px-6 lg:px-8 py-14">
           <div class="max-w-5xl mx-auto w-full grid lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-5 space-y-4 reveal">
-              <span class="inline-block text-xs font-black tracking-widest uppercase text-amber-200 bg-white/10 px-3.5 py-1 rounded-full">02 / PRICE 價格策略</span>
-              <h2 class="text-3xl sm:text-5xl font-black leading-tight">緊扣問卷的<br />千元有找定價</h2>
-              <p class="text-sm sm:text-base text-white/85 leading-relaxed">
-                問卷顯示 <strong>48% 受訪者</strong>認為 $800–$1,100 為最合理團費。我們設計雙軌方案，並回應 47% 折扣偏好推出四人早鳥價。
+              <span class="inline-block text-xs font-black tracking-widest uppercase text-amber-200 bg-slate-950/50 border border-amber-300/30 px-3.5 py-1 rounded-full">02 / PRICE・吃貨饗宴</span>
+              <h2 class="text-3xl sm:text-5xl font-black leading-tight drop-shadow">緊扣問卷的<br />千元有找定價</h2>
+              <p class="text-sm sm:text-base text-white/90 leading-relaxed drop-shadow-sm">
+                問卷顯示 <strong class="text-amber-200">48% 受訪者</strong>認為 $800–$1,100 為最合理團費。我們設計雙軌方案，並回應 47% 折扣偏好推出四人早鳥價。
               </p>
-              <div class="grid grid-cols-2 gap-3 pt-2">
-                <div class="m4p-glass rounded-2xl p-4">
-                  <p class="text-xs text-amber-200 font-bold">四人同行早鳥</p>
-                  <p class="text-2xl font-black text-white mt-0.5">$899 <span class="text-xs font-normal">/人</span></p>
-                  <p class="text-[11px] text-amber-200/90 mt-0.5">原價 $999・現省 $400</p>
+              <div class="grid grid-cols-3 gap-2.5 pt-2">
+                <div class="m4p-glass rounded-2xl p-3.5">
+                  <p class="text-[11px] text-amber-200 font-bold">全包吃貨團</p>
+                  <p class="text-xl font-black text-white mt-0.5">$999</p>
+                  <p class="text-[10px] text-white/75 mt-0.5">含漁港合菜</p>
                 </div>
-                <div class="m4p-glass rounded-2xl p-4">
-                  <p class="text-xs text-amber-200 font-bold">純交通彈性團</p>
-                  <p class="text-2xl font-black text-white mt-0.5">$699 <span class="text-xs font-normal">/人</span></p>
-                  <p class="text-[11px] text-amber-200/90 mt-0.5">滿足 29% 自由覓食客</p>
+                <div class="m4p-glass rounded-2xl p-3.5">
+                  <p class="text-[11px] text-amber-200 font-bold">純交通方案</p>
+                  <p class="text-xl font-black text-white mt-0.5">$699</p>
+                  <p class="text-[10px] text-white/75 mt-0.5">滿足 29% 客群</p>
+                </div>
+                <div class="m4p-glass rounded-2xl p-3.5 border-amber-300/60">
+                  <p class="text-[11px] text-amber-300 font-black">四人早鳥價</p>
+                  <p class="text-xl font-black text-amber-300 mt-0.5">$899</p>
+                  <p class="text-[10px] text-amber-200 mt-0.5">四人現省 $400</p>
                 </div>
               </div>
             </div>
@@ -704,7 +725,7 @@
             <!-- Animated Survey Data Visual Bar Chart -->
             <div class="lg:col-span-7 m4p-glass rounded-3xl p-6 sm:p-8 space-y-5 reveal reveal-delay-2">
               <div class="flex items-center justify-between">
-                <h3 class="text-lg font-black text-amber-200">106 份市調價格與優惠偏好</h3>
+                <h3 class="text-lg font-black text-amber-200">106 份市調價格與超預算調整偏好</h3>
                 <span class="text-xs bg-white/15 px-3 py-1 rounded-full font-bold">真實問卷數據</span>
               </div>
               <div class="space-y-4">
@@ -713,8 +734,8 @@
                     <span>認同 $800–$1,100 為合理團費</span>
                     <span class="text-amber-200">48%</span>
                   </div>
-                  <div class="w-full h-3 bg-black/25 rounded-full overflow-hidden">
-                    <div class="m4p-bar-fill h-full bg-amber-300 rounded-full" style="--target-width: 48%;"></div>
+                  <div class="w-full h-3 bg-white/15 rounded-full overflow-hidden">
+                    <div class="m4p-bar-fill h-full rounded-full" style="--target-width: 48%; background: linear-gradient(90deg, #f97316, #fde047);"></div>
                   </div>
                 </div>
                 <div>
@@ -722,8 +743,8 @@
                     <span>偏好「多人同行或早鳥折扣」</span>
                     <span class="text-amber-200">47%</span>
                   </div>
-                  <div class="w-full h-3 bg-black/25 rounded-full overflow-hidden">
-                    <div class="m4p-bar-fill h-full bg-orange-300 rounded-full" style="--target-width: 47%;"></div>
+                  <div class="w-full h-3 bg-white/15 rounded-full overflow-hidden">
+                    <div class="m4p-bar-fill h-full rounded-full" style="--target-width: 47%; background: linear-gradient(90deg, #fb923c, #fef08a);"></div>
                   </div>
                 </div>
                 <div>
@@ -731,8 +752,8 @@
                     <span>希望提供「不含午餐純交通方案」</span>
                     <span class="text-amber-200">29%</span>
                   </div>
-                  <div class="w-full h-3 bg-black/25 rounded-full overflow-hidden">
-                    <div class="m4p-bar-fill h-full bg-yellow-200 rounded-full" style="--target-width: 29%;"></div>
+                  <div class="w-full h-3 bg-white/15 rounded-full overflow-hidden">
+                    <div class="m4p-bar-fill h-full rounded-full" style="--target-width: 29%; background: linear-gradient(90deg, #f59e0b, #fde68a);"></div>
                   </div>
                 </div>
                 <div>
@@ -740,8 +761,8 @@
                     <span>偏好「加贈實用商圈抵用券」</span>
                     <span class="text-amber-200">18%</span>
                   </div>
-                  <div class="w-full h-3 bg-black/25 rounded-full overflow-hidden">
-                    <div class="m4p-bar-fill h-full bg-white/85 rounded-full" style="--target-width: 18%;"></div>
+                  <div class="w-full h-3 bg-white/15 rounded-full overflow-hidden">
+                    <div class="m4p-bar-fill h-full rounded-full" style="--target-width: 18%; background: linear-gradient(90deg, #fdba74, #ffffff);"></div>
                   </div>
                 </div>
               </div>
@@ -749,33 +770,33 @@
           </div>
         </article>
 
-        <!-- 03 PLACE 通路策略 (#16325B) -->
-        <article id="p-place" data-bg="#16325B" data-orb1="#5EEAD4" data-orb2="#38BDF8" class="m4p-section px-4 sm:px-6 lg:px-8 py-14">
+        <!-- 03 PLACE 通路策略 (航空城際・極光鈷藍電紫漸層) -->
+        <article id="p-place" data-layer="m4p-bg-place" data-orb1="linear-gradient(135deg, #a78bfa, #38bdf8)" data-orb2="linear-gradient(135deg, #1d4ed8, #6d28d9)" data-pill-grad="linear-gradient(135deg, #1d4ed8, #6d28d9)" data-badge-text="航空城際・極光鈷藍電紫漸層｜03 PLACE 通路策略" class="m4p-section px-4 sm:px-6 lg:px-8 py-14">
           <div class="max-w-5xl mx-auto w-full grid lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-5 space-y-4 reveal">
-              <span class="inline-block text-xs font-black tracking-widest uppercase text-teal-200 bg-white/10 px-3.5 py-1 rounded-full">03 / PLACE 通路策略</span>
-              <h2 class="text-3xl sm:text-5xl font-black leading-tight">線上社群導流 ×<br />線下校園實戰</h2>
-              <p class="text-sm sm:text-base text-white/85 leading-relaxed">
-                以中壢火車站為核心樞紐點對點直達，搭配線上 24 小時數位入口與中原大學校園快閃攤位，打造高轉換雙軌通路。
+              <span class="inline-block text-xs font-black tracking-widest uppercase text-indigo-200 bg-slate-950/50 border border-indigo-300/30 px-3.5 py-1 rounded-full">03 / PLACE・航空城際</span>
+              <h2 class="text-3xl sm:text-5xl font-black leading-tight drop-shadow">線上社群導流 ×<br />線下校園實戰</h2>
+              <p class="text-sm sm:text-base text-white/90 leading-relaxed drop-shadow-sm">
+                以中壢火車站為核心樞紐點對點直達，戰利品全程留置車上空手逛，搭配線上 24 小時數位入口與中原大學校園快閃攤位，打造高轉換雙軌通路。
               </p>
             </div>
             <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4 reveal reveal-delay-2">
               <div class="m4p-glass rounded-3xl p-6 space-y-3 card-lift">
-                <span class="inline-block text-xs font-black text-teal-200 bg-teal-400/20 px-3 py-1 rounded-full">線上數位導流</span>
+                <span class="inline-block text-xs font-black text-sky-200 bg-sky-400/20 border border-sky-300/30 px-3 py-1 rounded-full">線上數位導流</span>
                 <h3 class="text-xl font-black">24H 隨時卡位</h3>
-                <ul class="text-sm text-white/85 space-y-2">
-                  <li>• 官方 IG <strong class="text-teal-200">@taoyuanshunchilai2</strong> 發布實拍攻略</li>
+                <ul class="text-sm text-white/90 space-y-2">
+                  <li>• 官方 IG <strong class="text-sky-200">@taoyuanshunchilai2</strong> 發布實拍攻略</li>
                   <li>• Threads 短影音發起話題挑戰</li>
-                  <li>• 官方網站 30 秒線上試算預約</li>
+                  <li>• 官方網站 30 秒一頁式線上試算預約</li>
                   <li>• LINE Bot 24H 自動回覆查詢</li>
                 </ul>
               </div>
               <div class="m4p-glass rounded-3xl p-6 space-y-3 card-lift">
-                <span class="inline-block text-xs font-black text-sky-200 bg-sky-400/20 px-3 py-1 rounded-full">線下實戰轉換</span>
+                <span class="inline-block text-xs font-black text-violet-200 bg-violet-400/20 border border-violet-300/30 px-3 py-1 rounded-full">線下實戰轉換</span>
                 <h3 class="text-xl font-black">面對面化解顧慮</h3>
-                <ul class="text-sm text-white/85 space-y-2">
-                  <li>• 中壢車站樞紐直達，最佳順路動線</li>
-                  <li>• 中原大學校園快閃攤位一分鐘推銷</li>
+                <ul class="text-sm text-white/90 space-y-2">
+                  <li>• 中壢車站樞紐直達，戰利品放車上</li>
+                  <li>• 中原大學校園快閃攤位面對面推銷</li>
                   <li>• 痛點對比實體 DM 掃碼即刻導流</li>
                   <li>• 旅遊新聞稿嵌入市調建立公信力</li>
                 </ul>
@@ -784,49 +805,49 @@
           </div>
         </article>
 
-        <!-- 04 PROMOTION 促銷策略 (#7F231C) -->
-        <article id="p-promotion" data-bg="#7F231C" data-orb1="#FBBF24" data-orb2="#FB7185" class="m4p-section px-4 sm:px-6 lg:px-8 py-14 pb-24">
+        <!-- 04 PROMOTION 促銷策略 (夜市霓虹・炙熱緋紅洋紅漸層) -->
+        <article id="p-promotion" data-layer="m4p-bg-promotion" data-orb1="linear-gradient(135deg, #fb923c, #f43f5e)" data-orb2="linear-gradient(135deg, #e11d48, #db2777)" data-pill-grad="linear-gradient(135deg, #e11d48, #db2777)" data-badge-text="夜市霓虹・炙熱緋紅洋紅漸層｜04 PROMOTION 推廣策略" class="m4p-section px-4 sm:px-6 lg:px-8 py-14 pb-24">
           <div class="max-w-5xl mx-auto w-full space-y-10">
             <div class="text-center max-w-2xl mx-auto space-y-3 reveal">
-              <span class="inline-block text-xs font-black tracking-widest uppercase text-amber-300 bg-white/10 px-3.5 py-1 rounded-full">04 / PROMOTION 促銷策略</span>
-              <h2 class="text-3xl sm:text-5xl font-black">三大促銷引擎 × 試營運指標</h2>
-              <p class="text-sm sm:text-base text-white/85">結合早鳥稀缺、異業聯合與年輕社群口碑裂變，推動試營運順利成團。</p>
+              <span class="inline-block text-xs font-black tracking-widest uppercase text-rose-200 bg-slate-950/50 border border-rose-300/30 px-3.5 py-1 rounded-full">04 / PROMOTION・夜市霓虹</span>
+              <h2 class="text-3xl sm:text-5xl font-black drop-shadow">三大促銷引擎 × 試營運指標</h2>
+              <p class="text-sm sm:text-base text-white/90">結合早鳥稀缺、異業聯合與年輕社群口碑裂變，推動試營運順利成團。</p>
             </div>
 
             <div class="grid md:grid-cols-3 gap-5 reveal reveal-delay-1">
               <div class="m4p-glass rounded-3xl p-6 card-lift">
                 <span class="text-2xl">🔥</span>
-                <h3 class="text-lg font-black text-amber-300 mt-2">① 限量早鳥揪團</h3>
-                <p class="text-sm text-white/85 mt-2 leading-relaxed">每梯限前 20 名，4 人同行早鳥價 <strong>$899/人</strong>（現省 $400），瞄準 55% 與朋友出遊客群。</p>
+                <h3 class="text-lg font-black text-rose-200 mt-2">① 限量早鳥揪團</h3>
+                <p class="text-sm text-white/90 mt-2 leading-relaxed">每梯限前 20 名，4 人同行早鳥價 <strong>$899/人</strong>（現省 $400），瞄準 55% 與朋友出遊客群。</p>
               </div>
               <div class="m4p-glass rounded-3xl p-6 card-lift">
                 <span class="text-2xl">🍦</span>
-                <h3 class="text-lg font-black text-amber-300 mt-2">② 異業聯合加碼</h3>
-                <p class="text-sm text-white/85 mt-2 leading-relaxed">報名即贈「<strong>中壢夜市 $50 抵用券</strong>」或「<strong>IKEA 霜淇淋兌換券</strong>」，提升附加價值。</p>
+                <h3 class="text-lg font-black text-amber-200 mt-2">② 異業聯合加碼</h3>
+                <p class="text-sm text-white/90 mt-2 leading-relaxed">報名即贈「<strong>中壢夜市 $50 抵用券</strong>」或「<strong>IKEA 霜淇淋兌換券</strong>」，提升附加價值。</p>
               </div>
               <div class="m4p-glass rounded-3xl p-6 card-lift">
                 <span class="text-2xl">🎬</span>
-                <h3 class="text-lg font-black text-amber-300 mt-2">③ 社群口碑裂變</h3>
-                <p class="text-sm text-white/85 mt-2 leading-relaxed">IG Reels / Threads 發起 <strong>#空手逛夜市挑戰</strong>，打卡標記 @taoyuanshunchilai2 再折下次團費 $100。</p>
+                <h3 class="text-lg font-black text-pink-200 mt-2">③ 社群口碑裂變</h3>
+                <p class="text-sm text-white/90 mt-2 leading-relaxed">IG Reels / Threads 發起 <strong>#空手逛夜市挑戰</strong>，打卡標記 @taoyuanshunchilai2 再折下次團費 $100。</p>
               </div>
             </div>
 
             <!-- Animated KPI Cards -->
             <div class="grid sm:grid-cols-3 gap-4 reveal reveal-delay-2">
-              <div class="bg-black/25 backdrop-blur-md border border-white/15 rounded-2xl p-6 text-center">
-                <p class="text-4xl sm:text-5xl font-black text-amber-300"><span class="counter" data-target="1000">0</span>+</p>
+              <div class="m4p-glass rounded-2xl p-6 text-center">
+                <p class="text-4xl sm:text-5xl font-black text-amber-200"><span class="counter" data-target="1000">0</span>+</p>
                 <p class="text-sm font-bold text-white mt-2">單月社群互動目標</p>
-                <p class="text-xs text-white/70 mt-0.5">短影音自然觸及年輕客群</p>
+                <p class="text-xs text-white/75 mt-0.5">短影音自然觸及年輕客群</p>
               </div>
-              <div class="bg-black/25 backdrop-blur-md border border-white/15 rounded-2xl p-6 text-center">
-                <p class="text-4xl sm:text-5xl font-black text-amber-300"><span class="counter" data-target="80">0</span>%+</p>
+              <div class="m4p-glass rounded-2xl p-6 text-center">
+                <p class="text-4xl sm:text-5xl font-black text-rose-200"><span class="counter" data-target="80">0</span>%+</p>
                 <p class="text-sm font-bold text-white mt-2">旅客滿意正向好評</p>
-                <p class="text-xs text-white/70 mt-0.5">打卡標記累積真實口碑</p>
+                <p class="text-xs text-white/75 mt-0.5">打卡標記累積真實口碑</p>
               </div>
-              <div class="bg-black/25 backdrop-blur-md border border-white/15 rounded-2xl p-6 text-center">
-                <p class="text-4xl sm:text-5xl font-black text-amber-300"><span class="counter" data-target="5">0</span> 梯次</p>
+              <div class="m4p-glass rounded-2xl p-6 text-center">
+                <p class="text-4xl sm:text-5xl font-black text-orange-200"><span class="counter" data-target="5">0</span> 梯次</p>
                 <p class="text-sm font-bold text-white mt-2">本學期順利開團</p>
-                <p class="text-xs text-white/70 mt-0.5">每梯滿 20 人即成團出發</p>
+                <p class="text-xs text-white/75 mt-0.5">每梯滿 20 人即成團出發</p>
               </div>
             </div>
           </div>
@@ -1287,121 +1308,113 @@
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
     // ============================================================
-    // 1. 6 分頁導覽與狀態控制
+    // 1. 全站分頁導覽狀態與平滑切換引擎
     // ============================================================
     const validTabs = ['home', 'itinerary', 'marketing4p', 'pricing', 'linebot', 'about'];
     let currentTab = 'home';
     let currentWeather = 'sunny';
 
-    function switchTab(tabName, scrollToTop = true) {
-      if (!validTabs.includes(tabName)) tabName = 'home';
-      currentTab = tabName;
+    function switchTab(tabId, updateHash = true) {
+      if (!validTabs.includes(tabId)) tabId = 'home';
+      currentTab = tabId;
 
-      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
-      const panel = document.getElementById('view-' + tabName);
-      if (panel) panel.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.toggle('active', panel.id === 'view-' + tabId);
+      });
 
       document.querySelectorAll('.nav-btn').forEach((btn) => {
-        btn.className =
-          btn.dataset.tab === tabName
-            ? 'nav-btn px-3.5 py-2 rounded-xl text-sm font-black bg-tealDark text-amberBrand transition-all'
-            : 'nav-btn px-3.5 py-2 rounded-xl text-sm font-bold text-tealDark hover:bg-sand transition-all';
-      });
-      document.querySelectorAll('.nav-btn-mobile').forEach((btn) => {
-        btn.className =
-          btn.dataset.tab === tabName
-            ? 'nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-black bg-tealDark text-amberBrand'
-            : 'nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-tealDark hover:bg-sand';
+        const isActive = btn.dataset.tab === tabId;
+        btn.className = isActive
+          ? 'nav-btn px-3.5 py-2 rounded-xl text-sm font-black bg-tealDark text-amberBrand shadow-sm transition-all'
+          : 'nav-btn px-3.5 py-2 rounded-xl text-sm font-bold text-slateDark hover:bg-sand transition-all';
       });
 
-      document.getElementById('mobileMenu').classList.add('hidden');
-      if (window.location.hash !== '#' + tabName) {
-        history.replaceState(null, '', '#' + tabName);
+      document.querySelectorAll('.nav-btn-mobile').forEach((btn) => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.className = isActive
+          ? 'nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-black bg-tealDark text-amberBrand'
+          : 'nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-slateDark hover:bg-sand';
+      });
+
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
       }
 
-      // 啟動或暫停 Tab 2 攝影級天氣 Canvas 引擎
+      if (updateHash && window.location.hash !== '#' + tabId) {
+        history.replaceState(null, '', '#' + tabId);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       syncWeatherEngine();
 
-      // 重新觸發當前分頁的滾動顯示與數字動畫
       setTimeout(() => {
-        triggerVisibleReveals();
-        if (tabName === 'marketing4p') update4PColorOnScroll();
+        triggerReveals();
+        animateCounters();
+        if (tabId === 'marketing4p') {
+          update4PColorOnScroll();
+          document.querySelectorAll('.m4p-bar-fill').forEach((bar) => bar.classList.add('animated'));
+        }
       }, 60);
-
-      if (scrollToTop) window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function toggleMobileMenu() {
-      document.getElementById('mobileMenu').classList.toggle('hidden');
+      const menu = document.getElementById('mobileMenu');
+      if (menu) menu.classList.toggle('hidden');
     }
 
-    // 導覽列滾動陰影
+    // ============================================================
+    // 2. 滾動顯示動畫 (Reveal) 與數字遞增動畫 (Counters)
+    // ============================================================
+    function triggerReveals() {
+      const activePanel = document.getElementById('view-' + currentTab);
+      if (!activePanel) return;
+      const items = activePanel.querySelectorAll('.reveal');
+      items.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.94) {
+          el.classList.add('visible');
+        }
+      });
+    }
+
+    function animateCounters() {
+      const activePanel = document.getElementById('view-' + currentTab);
+      if (!activePanel) return;
+      activePanel.querySelectorAll('.counter').forEach((counter) => {
+        if (counter.dataset.animated === 'true') return;
+        counter.dataset.animated = 'true';
+        const target = parseInt(counter.dataset.target, 10) || 0;
+        const duration = 1100;
+        const start = performance.now();
+
+        function step(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          counter.textContent = Math.floor(eased * target).toLocaleString();
+          if (progress < 1) requestAnimationFrame(step);
+          else counter.textContent = target.toLocaleString();
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
     window.addEventListener('scroll', () => {
       const header = document.getElementById('site-header');
       if (header) {
         header.classList.toggle('shadow-md', window.scrollY > 12);
       }
+      triggerReveals();
       if (currentTab === 'marketing4p') {
         update4PColorOnScroll();
       }
-    });
+    }, { passive: true });
 
     // ============================================================
-    // 2. 全站滾動顯示 (IntersectionObserver) 與動態數字計數器
-    // ============================================================
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            // 觸發長條圖動畫
-            entry.target.querySelectorAll('.m4p-bar-fill').forEach((bar) => {
-              bar.classList.add('animated');
-            });
-            // 觸發數字計數器
-            entry.target.querySelectorAll('.counter').forEach((counter) => {
-              animateCounter(counter);
-            });
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    function triggerVisibleReveals() {
-      const activePanel = document.getElementById('view-' + currentTab);
-      if (!activePanel) return;
-      activePanel.querySelectorAll('.reveal').forEach((el) => {
-        revealObserver.observe(el);
-      });
-      // Hero 區域內的 counter 立即執行
-      activePanel.querySelectorAll('.counter').forEach((c) => {
-        const rect = c.getBoundingClientRect();
-        if (rect.top < window.innerHeight) animateCounter(c);
-      });
-    }
-
-    function animateCounter(el) {
-      if (el.dataset.counted === 'true') return;
-      el.dataset.counted = 'true';
-      const target = parseInt(el.dataset.target, 10) || 0;
-      const duration = 1100;
-      const start = performance.now();
-
-      function step(now) {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.floor(eased * target).toLocaleString();
-        if (progress < 1) requestAnimationFrame(step);
-        else el.textContent = target.toLocaleString();
-      }
-      requestAnimationFrame(step);
-    }
-
-    // ============================================================
-    // 3. PAGE 3: 行銷 4P 滾動動態變色引擎
+    // 3. PAGE 3: 行銷 4P 滾動動態多層漸層交叉淡入引擎
     // ============================================================
     const m4pIds = ['p-product', 'p-price', 'p-place', 'p-promotion'];
+    const m4pLayerIds = ['m4p-bg-product', 'm4p-bg-price', 'm4p-bg-place', 'm4p-bg-promotion'];
 
     function scrollTo4P(id) {
       const el = document.getElementById(id);
@@ -1409,35 +1422,50 @@
     }
 
     function update4PColorOnScroll() {
-      const stage = document.getElementById('m4p-stage');
       const orb1 = document.getElementById('m4p-orb-1');
       const orb2 = document.getElementById('m4p-orb-2');
-      if (!stage) return;
+      const badge = document.getElementById('m4p-theme-badge');
 
-      const midY = window.innerHeight * 0.45;
+      const midY = window.innerHeight * 0.48;
       let activeId = 'p-product';
 
       m4pIds.forEach((id) => {
         const sec = document.getElementById(id);
         if (!sec) return;
         const rect = sec.getBoundingClientRect();
-        if (rect.top <= midY && rect.bottom >= midY * 0.4) {
+        if (rect.top <= midY && rect.bottom >= midY * 0.35) {
           activeId = id;
         }
       });
 
       const activeSec = document.getElementById(activeId);
       if (activeSec) {
-        stage.style.backgroundColor = activeSec.dataset.bg;
-        if (orb1) orb1.style.backgroundColor = activeSec.dataset.orb1;
-        if (orb2) orb2.style.backgroundColor = activeSec.dataset.orb2;
+        const targetLayer = activeSec.dataset.layer;
+        m4pLayerIds.forEach((layerId) => {
+          const layerEl = document.getElementById(layerId);
+          if (layerEl) {
+            layerEl.classList.toggle('active', layerId === targetLayer);
+          }
+        });
+        if (orb1) orb1.style.background = activeSec.dataset.orb1;
+        if (orb2) orb2.style.background = activeSec.dataset.orb2;
+        if (badge && activeSec.dataset.badgeText) {
+          badge.textContent = `${activeSec.dataset.badgeText} ↓`;
+        }
       }
 
+      const activeGrad = activeSec ? activeSec.dataset.pillGrad : 'linear-gradient(135deg, #0d9488, #06b6d4)';
       document.querySelectorAll('.m4p-dot').forEach((btn) => {
-        btn.className =
-          btn.dataset.p === activeId
-            ? 'm4p-dot px-3 py-2 rounded-xl text-xs font-black text-left transition-all bg-white text-tealDark shadow'
-            : 'm4p-dot px-3 py-2 rounded-xl text-xs font-bold text-left transition-all text-white/75 hover:text-white';
+        const isActive = btn.dataset.p === activeId;
+        if (isActive) {
+          btn.style.background = activeGrad;
+          btn.classList.remove('text-white/75');
+          btn.classList.add('text-white', 'font-black', 'shadow-lg');
+        } else {
+          btn.style.background = 'transparent';
+          btn.classList.remove('font-black', 'shadow-lg');
+          btn.classList.add('text-white/75', 'font-bold');
+        }
       });
     }
 
